@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# Dev signing key: gives the unpacked extension a stable ID. Never commit the private half.
+.dev-key/

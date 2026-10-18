@@ -1,0 +1,46 @@
+{
+  "extName": {
+    "message": "SciSketch"
+  },
+  "extDescription": {
+    "message": "Connect your browser to SciSketch."
+  },
+  "loading": {
+    "message": "Loading…"
+  },
+  "signedOutTitle": {
+    "message": "Connect to SciSketch"
+  },
+  "signedOutBody": {
+    "message": "Sign in once to let this extension work with your SciSketch account. You choose what it can do."
+  },
+  "connectButton": {
+    "message": "Connect to SciSketch"
+  },
+  "connecting": {
+    "message": "Waiting for sign-in…"
+  },
+  "connectedTitle": {
+    "message": "Connected"
+  },
+  "disconnectButton": {
+    "message": "Disconnect"
+  },
+  "errorSignedOut": {
+    "message": "You were signed out. Connect again."
+  },
+  "errorGeneric": {
+    "message": "Something went wrong. Try again."
+  },
+  "permissionsLine": {
+    "message": "Allowed: $LIST$",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "scope_profile_read": {
+    "message": "view your name and plan"
+  }
+}

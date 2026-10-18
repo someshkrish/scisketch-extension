@@ -1,0 +1,46 @@
+{
+  "extName": {
+    "message": "SciSketch"
+  },
+  "extDescription": {
+    "message": "உங்கள் உலாவியை SciSketch உடன் இணைக்கவும்."
+  },
+  "loading": {
+    "message": "ஏற்றுகிறது…"
+  },
+  "signedOutTitle": {
+    "message": "SciSketch உடன் இணைக்கவும்"
+  },
+  "signedOutBody": {
+    "message": "ஒருமுறை உள்நுழைந்தால், இந்த நீட்டிப்பு உங்கள் SciSketch கணக்குடன் செயல்படும். அது என்ன செய்யலாம் என்பதை நீங்களே தேர்வு செய்வீர்கள்."
+  },
+  "connectButton": {
+    "message": "SciSketch உடன் இணைக்கவும்"
+  },
+  "connecting": {
+    "message": "உள்நுழைவுக்காகக் காத்திருக்கிறது…"
+  },
+  "connectedTitle": {
+    "message": "இணைக்கப்பட்டது"
+  },
+  "disconnectButton": {
+    "message": "துண்டி"
+  },
+  "errorSignedOut": {
+    "message": "நீங்கள் வெளியேற்றப்பட்டீர்கள். மீண்டும் இணைக்கவும்."
+  },
+  "errorGeneric": {
+    "message": "ஏதோ தவறு நடந்தது. மீண்டும் முயற்சிக்கவும்."
+  },
+  "permissionsLine": {
+    "message": "அனுமதிக்கப்பட்டது: $LIST$",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "scope_profile_read": {
+    "message": "உங்கள் பெயர் மற்றும் திட்டத்தைப் பார்ப்பது"
+  }
+}

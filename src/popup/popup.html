@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SciSketch</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img class="logo" src="../icons/48.png" width="30" height="30" alt="">
+    <span class="name">SciSketch</span>
+  </header>
+
+  <main id="view-loading" aria-live="polite">
+    <p class="muted" data-i18n="loading"></p>
+  </main>
+
+  <main id="view-signedout" hidden>
+    <h1 data-i18n="signedOutTitle"></h1>
+    <p data-i18n="signedOutBody"></p>
+    <button id="connect" class="primary" type="button" data-i18n="connectButton"></button>
+    <p id="signedout-error" class="error" role="alert" hidden></p>
+  </main>
+
+  <main id="view-signedin" hidden>
+    <h1 data-i18n="connectedTitle"></h1>
+    <p class="account"><strong id="account-name"></strong><br><span id="account-email" class="muted"></span></p>
+    <p class="muted" id="account-scope"></p>
+    <button id="disconnect" class="secondary" type="button" data-i18n="disconnectButton"></button>
+    <p id="signedin-error" class="error" role="alert" hidden></p>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+// The toolbar popup: shows whether the extension is connected to a SciSketch account and lets the
+// user connect or disconnect. It holds no tokens; everything goes through the background worker.
+
+const t = (key, subs) => chrome.i18n.getMessage(key, subs) || key;
+const $ = (id) => document.getElementById(id);
+const views = ['loading', 'signedout', 'signedin'];
+
+const ask = (type) =>
+  new Promise((resolve) => {
+    chrome.runtime.sendMessage({ type }, (reply) => {
+      resolve(chrome.runtime.lastError ? { ok: false, error: 'failed' } : reply ?? { ok: false, error: 'failed' });
+    });
+  });
+
+function show(name) {
+  views.forEach((v) => { $(`view-${v}`).hidden = v !== name; });
+}
+
+function showError(id, error, detail) {
+  const el = $(id);
+  if (error === 'cancelled') { el.hidden = true; return; }
+  el.textContent = t(error === 'signed_out' ? 'errorSignedOut' : 'errorGeneric');
+  if (detail && error !== 'signed_out') {
+    const small = document.createElement('small');
+    small.className = 'detail';
+    small.textContent = detail;
+    el.append(document.createElement('br'), small);
+  }
+  el.hidden = false;
+}
+
+/** Scope strings contain ":", which message names cannot, so "profile:read" is looked up as scope_profile_read. */
+const scopeLabel = (scope) => t(`scope_${scope.replace(/[^a-z0-9]+/gi, '_')}`);
+
+async function render() {
+  show('loading');
+  const status = await ask('auth:status');
+  if (!status.ok || !status.data.signedIn) {
+    show('signedout');
+    return;
+  }
+  const account = await ask('account:get');
+  if (!account.ok) {
+    if (account.error === 'signed_out') { show('signedout'); return; }
+    show('signedin');
+    $('account-name').textContent = '';
+    $('account-email').textContent = '';
+    showError('signedin-error', account.error, account.detail);
+    return;
+  }
+  $('account-name').textContent = account.data.displayName;
+  $('account-email').textContent = account.data.email;
+  $('account-scope').textContent = status.data.scope
+    ? t('permissionsLine', [status.data.scope.split(' ').map(scopeLabel).join(', ')])
+    : '';
+  $('signedin-error').hidden = true;
+  show('signedin');
+}
+
+document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+document.documentElement.lang = chrome.i18n.getUILanguage();
+
+$('connect').addEventListener('click', async () => {
+  const button = $('connect');
+  button.disabled = true;
+  button.textContent = t('connecting');
+  $('signedout-error').hidden = true;
+  const result = await ask('auth:signIn');
+  button.disabled = false;
+  button.textContent = t('connectButton');
+  if (result.ok) await render();
+  else showError('signedout-error', result.error, result.detail);
+});
+
+$('disconnect').addEventListener('click', async () => {
+  $('disconnect').disabled = true;
+  await ask('auth:signOut');
+  $('disconnect').disabled = false;
+  await render();
+});
+
+render();
