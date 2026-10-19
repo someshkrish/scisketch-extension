@@ -46,11 +46,4 @@ npm test
 2. In Chrome: `chrome://extensions` → Developer mode → **Load unpacked** → pick `dist/`.
 3. Click the toolbar icon → **Connect to SciSketch**.
 
-For a deployed environment build with `API_BASE=https://<web-origin> WEB_BASE=https://<web-origin> npm run build`. In production the web origin forwards `/oauth/*` and `/mcp` to the API (vercel.json, nginx.conf), so both are the same host.
-
-## Rules
-
-- **Least privilege.** Permissions are `identity`, `storage`, `contextMenus`, `activeTab`, `scripting` and `alarms`, plus the API origin. No `<all_urls>`: `activeTab` gives access to a page only when the user right-clicks it. The AI-site buttons planned later must be *optional* host permissions.
-- **Scopes.** The extension asks for `profile:read notes:capture`. Its ceiling is set on the server (`oauth.extension-scopes`). It never gets read or delete.
-- **Strings.** All user-facing text is in `src/_locales/{en,ta,hi}/messages.json` (`chrome.i18n`). Add a key to all three.
-- **No secrets in the repo.** `.dev-key/` is git-ignored; never commit the private key. The Chrome Web Store build will have a different id, so its redirect URI must be added to the server config too.
+For the live site run `npm run build:live` (output `dist-live/`, pointing at `https://scisketch-client.vercel.app`). Three addresses matter: `API_BASE` is the REST API (`https://<web>/api`, because only `/api/*` is forwarded on Vercel), `WEB_BASE` is the consent page, and `ISSUER_BASE` is the OAuth issuer where `/oauth/token` and `/mcp` live (`https://<web>`); it must equal the server's `OAUTH_ISSUER`. For another host set the three variables yourself, e.g. `API_BASE=https://host/api WEB_BASE=https://host ISSUER_BASE=https://host OUT_DIR=dist-host npm run build`. The full rollout (migrations, keys, order, checks) is in `docs/notes-feature/GO_LIVE.md`.
