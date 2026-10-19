@@ -42,5 +42,112 @@
   },
   "scope_profile_read": {
     "message": "आपका नाम और प्लान देखना"
+  },
+  "menuSave": {
+    "message": "SciSketch में सहेजें"
+  },
+  "menuInbox": {
+    "message": "इनबॉक्स"
+  },
+  "menuOpenNotes": {
+    "message": "मेरे नोट्स खोलें"
+  },
+  "menuConnectToSave": {
+    "message": "नोट्स सहेजने के लिए SciSketch से जुड़ें…"
+  },
+  "menuReconnectToSave": {
+    "message": "SciSketch से फिर जुड़ें (नोट्स सहेजने के लिए ज़रूरी)…"
+  },
+  "captureHint": {
+    "message": "किसी भी पेज पर पाठ चुनें, राइट-क्लिक करें, SciSketch में सहेजें चुनें, फिर नोटबुक चुनें।"
+  },
+  "openNotes": {
+    "message": "मेरे नोट्स खोलें"
+  },
+  "reconnectNeeded": {
+    "message": "नोट्स सहेजने के लिए एक और अनुमति चाहिए। अनुमति देने के लिए फिर से जुड़ें।"
+  },
+  "reconnectButton": {
+    "message": "फिर से जुड़ें"
+  },
+  "pendingLine": {
+    "message": "$COUNT$ ऑफ़लाइन सहेजे गए, संभव होते ही भेजे जाएँगे",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "scope_notes_capture": {
+    "message": "नोट्स सहेजना (उन्हें वापस पढ़ नहीं सकता)"
+  },
+  "menuAddImage": {
+    "message": "चित्र या स्क्रीनशॉट जोड़ें…"
+  },
+  "addImage": {
+    "message": "चित्र या स्क्रीनशॉट जोड़ें"
+  },
+  "imgPageTitle": {
+    "message": "SciSketch में चित्र जोड़ें"
+  },
+  "imgDropHere": {
+    "message": "चित्र यहाँ छोड़ें, या फ़ाइल चुनें"
+  },
+  "imgChoose": {
+    "message": "फ़ाइल चुनें"
+  },
+  "imgPasteHint": {
+    "message": "स्क्रीनशॉट लिया है? इस विंडो में कहीं भी Ctrl+V (Mac पर ⌘V) दबाकर उसे चिपकाएँ।"
+  },
+  "imgFormats": {
+    "message": "PNG, JPEG, GIF या WebP, 10 MB तक"
+  },
+  "imgRemove": {
+    "message": "हटाएँ"
+  },
+  "imgTitleLabel": {
+    "message": "शीर्षक (वैकल्पिक)"
+  },
+  "imgWhyLabel": {
+    "message": "इसे क्यों सहेज रहे हैं? (वैकल्पिक)"
+  },
+  "imgNotebookLabel": {
+    "message": "यहाँ सहेजें"
+  },
+  "imgSave": {
+    "message": "चित्र सहेजें"
+  },
+  "imgSaving": {
+    "message": "सहेजा जा रहा है…"
+  },
+  "imgSaved": {
+    "message": "सहेज लिया गया। आप दूसरा चित्र जोड़ सकते हैं।"
+  },
+  "imgSavedExisting": {
+    "message": "यह चित्र आपके पास पहले से सहेजा हुआ है।"
+  },
+  "imgInbox": {
+    "message": "इनबॉक्स"
+  },
+  "imgChooseFirst": {
+    "message": "पहले कोई चित्र चुनें या चिपकाएँ।"
+  },
+  "imgErrType": {
+    "message": "केवल PNG, JPEG, GIF और WebP चित्र सहेजे जा सकते हैं।"
+  },
+  "imgErrSize": {
+    "message": "वह चित्र 10 MB से बड़ा है।"
+  },
+  "imgErrStorage": {
+    "message": "आपका SciSketch स्टोरेज भर गया है।"
+  },
+  "imgErrOffline": {
+    "message": "SciSketch तक नहीं पहुँच सके। कनेक्शन जाँचकर फिर कोशिश करें।"
+  },
+  "imgErrGeneric": {
+    "message": "चित्र सहेजा नहीं जा सका। फिर कोशिश करें।"
+  },
+  "imgErrSignedOut": {
+    "message": "आप साइन आउट हो गए। एक्सटेंशन खोलकर फिर से जुड़ें।"
   }
 }

@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SciSketch</title>
+  <link rel="stylesheet" href="imagecapture.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img class="logo" src="../icons/48.png" width="30" height="30" alt="">
+      <span class="name">SciSketch</span>
+    </header>
+    <h1 data-i18n="imgPageTitle"></h1>
+
+    <div id="drop" class="drop">
+      <p class="lead" data-i18n="imgDropHere"></p>
+      <button id="choose" class="primary" type="button" data-i18n="imgChoose"></button>
+      <p class="hint" data-i18n="imgPasteHint"></p>
+      <p class="muted" data-i18n="imgFormats"></p>
+      <input id="file" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+    </div>
+
+    <div id="chosen" class="chosen" hidden>
+      <img id="preview" alt="">
+      <div class="info"><strong id="file-name"></strong><span id="file-size" class="muted"></span></div>
+      <button id="remove" class="secondary small" type="button" data-i18n="imgRemove"></button>
+    </div>
+
+    <label for="title" data-i18n="imgTitleLabel"></label>
+    <input id="title" maxlength="300">
+    <label for="why" data-i18n="imgWhyLabel"></label>
+    <input id="why" maxlength="300">
+    <label for="notebook" data-i18n="imgNotebookLabel"></label>
+    <select id="notebook"></select>
+
+    <p id="message" role="status" aria-live="polite"></p>
+    <button id="save" class="primary wide" type="button" data-i18n="imgSave" disabled></button>
+  </main>
+  <script type="module" src="imagecapture.js"></script>
+</body>
+</html>

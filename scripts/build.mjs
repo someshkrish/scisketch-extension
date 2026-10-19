@@ -40,6 +40,8 @@ function makeConfig(api, web) {
     tokenEndpoint: `${api}/oauth/token`,
     revocationEndpoint: `${api}/oauth/revoke`,
     mcpEndpoint: `${api}/mcp`,
-    scope: 'profile:read',
+    notesUrl: `${web}/dashboard/notes`,
+    // profile:read shows who is connected; notes:capture can add a note and list notebook NAMES, never read one back.
+    scope: 'profile:read notes:capture',
   };
 }

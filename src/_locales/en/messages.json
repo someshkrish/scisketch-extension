@@ -42,5 +42,112 @@
   },
   "scope_profile_read": {
     "message": "view your name and plan"
+  },
+  "menuSave": {
+    "message": "Save to SciSketch"
+  },
+  "menuInbox": {
+    "message": "Inbox"
+  },
+  "menuOpenNotes": {
+    "message": "Open my notes"
+  },
+  "menuConnectToSave": {
+    "message": "Connect to SciSketch to save notes…"
+  },
+  "menuReconnectToSave": {
+    "message": "Reconnect to SciSketch (needed to save notes)…"
+  },
+  "captureHint": {
+    "message": "Select text on any page, right-click, and choose Save to SciSketch, then pick a notebook. Right-click a picture to save it too, or use the button below to add a screenshot."
+  },
+  "openNotes": {
+    "message": "Open my notes"
+  },
+  "reconnectNeeded": {
+    "message": "Saving notes needs one more permission. Reconnect to allow it."
+  },
+  "reconnectButton": {
+    "message": "Reconnect"
+  },
+  "pendingLine": {
+    "message": "$COUNT$ saved offline, sending when possible",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "scope_notes_capture": {
+    "message": "save notes (it cannot read them back)"
+  },
+  "menuAddImage": {
+    "message": "Add an image or screenshot…"
+  },
+  "addImage": {
+    "message": "Add an image or screenshot"
+  },
+  "imgPageTitle": {
+    "message": "Add an image to SciSketch"
+  },
+  "imgDropHere": {
+    "message": "Drop a picture here, or choose a file"
+  },
+  "imgChoose": {
+    "message": "Choose a file"
+  },
+  "imgPasteHint": {
+    "message": "Took a screenshot? Press Ctrl+V (⌘V on Mac) anywhere in this window to paste it."
+  },
+  "imgFormats": {
+    "message": "PNG, JPEG, GIF or WebP, up to 10 MB"
+  },
+  "imgRemove": {
+    "message": "Remove"
+  },
+  "imgTitleLabel": {
+    "message": "Title (optional)"
+  },
+  "imgWhyLabel": {
+    "message": "Why are you saving it? (optional)"
+  },
+  "imgNotebookLabel": {
+    "message": "Save to"
+  },
+  "imgSave": {
+    "message": "Save image"
+  },
+  "imgSaving": {
+    "message": "Saving…"
+  },
+  "imgSaved": {
+    "message": "Saved. You can add another picture."
+  },
+  "imgSavedExisting": {
+    "message": "You already had this picture saved."
+  },
+  "imgInbox": {
+    "message": "Inbox"
+  },
+  "imgChooseFirst": {
+    "message": "Choose or paste a picture first."
+  },
+  "imgErrType": {
+    "message": "Only PNG, JPEG, GIF and WebP pictures can be saved."
+  },
+  "imgErrSize": {
+    "message": "That picture is larger than 10 MB."
+  },
+  "imgErrStorage": {
+    "message": "Your SciSketch storage is full."
+  },
+  "imgErrOffline": {
+    "message": "Could not reach SciSketch. Check your connection and try again."
+  },
+  "imgErrGeneric": {
+    "message": "Could not save the picture. Try again."
+  },
+  "imgErrSignedOut": {
+    "message": "You were signed out. Open the extension and connect again."
   }
 }

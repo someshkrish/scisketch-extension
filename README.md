@@ -18,6 +18,22 @@ The popup holds no tokens. Everything goes through the worker (`src/background.j
 
 Server side and decisions: `docs/notes-feature/OAUTH_PLAN.md` and DOCUMENTATION.md §15.
 
+## Saving notes
+
+Select text on any page (or right-click a link, an image, or the page), choose **Save to SciSketch**, then pick **Inbox** or a notebook from the submenu. The toolbar badge shows the result: `✓` saved, `=` you already had it, `…` saved offline and will be sent, `!` it failed.
+
+- What is sent: the selection (or the link / image link / page), the page's title, and, when the page publishes them (Google Scholar style `citation_*` tags), its DOI, authors, journal and year, so the note can be cited. Nothing else on the page is read.
+- Retried safely: every save has its own id, so a retry after a dropped connection can never create a duplicate. Offline saves wait in extension storage (at most 50) and go out on the next start or every ten minutes.
+- It can add notes but never read them back: the extension holds the `notes:capture` permission only. If you connected before this existed, the menu shows **Reconnect to SciSketch** once.
+- Code: `src/lib/capture.js` (what to save, sending, the retry queue, picture upload), `src/lib/menu.js` (the menu), `src/background.js` (wiring), `src/imagecapture/` (the image window).
+
+### Pictures and screenshots
+
+- **Add an image or screenshot…** (right-click menu, or the button in the toolbar popup) opens a small window. Choose a file, drag one onto it, or take a screenshot (it lands on the clipboard) and press Ctrl+V / ⌘V in that window. Pick a notebook (or Inbox), optionally a title and why you are saving it, then **Save image**. PNG, JPEG, GIF or WebP up to 10 MB.
+- **Right-click a picture on a page** saves the picture itself when the page lets the extension read it (it is fetched from inside the page, with your cookies). Many sites block that for pictures from another domain; then a link to the picture is saved instead, as before.
+- The picture is stored as one of your uploads (it also shows in the editor's Uploads panel and counts toward your storage). Saving the same picture twice returns the existing note. A picture is not queued when you are offline (it can be large): the window or badge tells you, and you try again.
+- The window never holds your sign-in: it hands the picture to the background worker, which uploads it.
+
 ## Run it locally
 
 ```bash
@@ -34,7 +50,7 @@ For a deployed environment build with `API_BASE=https://<web-origin> WEB_BASE=ht
 
 ## Rules
 
-- **Least privilege.** Permissions are `identity` and `storage` only, plus the API origin. No `<all_urls>`; the AI-site buttons planned later must be *optional* host permissions.
-- **Scopes.** The extension asks for `profile:read` today. Its ceiling is set on the server (`oauth.extension-scopes`). When capture is added it gets `notes:capture` (append only), never read or delete.
+- **Least privilege.** Permissions are `identity`, `storage`, `contextMenus`, `activeTab`, `scripting` and `alarms`, plus the API origin. No `<all_urls>`: `activeTab` gives access to a page only when the user right-clicks it. The AI-site buttons planned later must be *optional* host permissions.
+- **Scopes.** The extension asks for `profile:read notes:capture`. Its ceiling is set on the server (`oauth.extension-scopes`). It never gets read or delete.
 - **Strings.** All user-facing text is in `src/_locales/{en,ta,hi}/messages.json` (`chrome.i18n`). Add a key to all three.
 - **No secrets in the repo.** `.dev-key/` is git-ignored; never commit the private key. The Chrome Web Store build will have a different id, so its redirect URI must be added to the server config too.

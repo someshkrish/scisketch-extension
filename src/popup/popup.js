@@ -1,6 +1,8 @@
 // The toolbar popup: shows whether the extension is connected to a SciSketch account and lets the
 // user connect or disconnect. It holds no tokens; everything goes through the background worker.
 
+import { config } from '../lib/config.js';
+
 const t = (key, subs) => chrome.i18n.getMessage(key, subs) || key;
 const $ = (id) => document.getElementById(id);
 const views = ['loading', 'signedout', 'signedin'];
@@ -39,6 +41,12 @@ async function render() {
     show('signedout');
     return;
   }
+  const canCapture = !!status.data.canCapture;
+  $('capture-ready').hidden = !canCapture;
+  $('capture-reconnect').hidden = canCapture;
+  const pending = status.data.pending || 0;
+  $('pending-line').hidden = !(canCapture && pending > 0);
+  $('pending-line').textContent = pending > 0 ? t('pendingLine', [String(pending)]) : '';
   const account = await ask('account:get');
   if (!account.ok) {
     if (account.error === 'signed_out') { show('signedout'); return; }
@@ -70,6 +78,25 @@ $('connect').addEventListener('click', async () => {
   button.textContent = t('connectButton');
   if (result.ok) await render();
   else showError('signedout-error', result.error, result.detail);
+});
+
+$('open-notes').addEventListener('click', () => {
+  chrome.tabs.create({ url: config.notesUrl });
+  window.close();
+});
+
+$('add-image').addEventListener('click', () => {
+  chrome.windows.create({ url: chrome.runtime.getURL('imagecapture/imagecapture.html'), type: 'popup', width: 500, height: 700 });
+  window.close();
+});
+
+$('reconnect').addEventListener('click', async () => {
+  const button = $('reconnect');
+  button.disabled = true;
+  const result = await ask('auth:signIn');
+  button.disabled = false;
+  if (result.ok) await render();
+  else showError('signedin-error', result.error, result.detail);
 });
 
 $('disconnect').addEventListener('click', async () => {

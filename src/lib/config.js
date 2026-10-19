@@ -7,5 +7,6 @@ export const config = {
   tokenEndpoint: 'http://localhost:8080/oauth/token',
   revocationEndpoint: 'http://localhost:8080/oauth/revoke',
   mcpEndpoint: 'http://localhost:8080/mcp',
-  scope: 'profile:read',
+  notesUrl: 'http://localhost:3000/dashboard/notes',
+  scope: 'profile:read notes:capture',
 };

@@ -42,5 +42,112 @@
   },
   "scope_profile_read": {
     "message": "உங்கள் பெயர் மற்றும் திட்டத்தைப் பார்ப்பது"
+  },
+  "menuSave": {
+    "message": "SciSketch-இல் சேமி"
+  },
+  "menuInbox": {
+    "message": "இன்பாக்ஸ்"
+  },
+  "menuOpenNotes": {
+    "message": "என் குறிப்புகளைத் திற"
+  },
+  "menuConnectToSave": {
+    "message": "குறிப்புகளைச் சேமிக்க SciSketch உடன் இணைக்கவும்…"
+  },
+  "menuReconnectToSave": {
+    "message": "SciSketch உடன் மீண்டும் இணைக்கவும் (குறிப்புகளைச் சேமிக்கத் தேவை)…"
+  },
+  "captureHint": {
+    "message": "எந்தப் பக்கத்திலும் உரையைத் தேர்ந்தெடுத்து, வலது-கிளிக் செய்து, SciSketch-இல் சேமி என்பதைத் தேர்வு செய்து, குறிப்பேட்டைத் தேர்ந்தெடுக்கவும்."
+  },
+  "openNotes": {
+    "message": "என் குறிப்புகளைத் திற"
+  },
+  "reconnectNeeded": {
+    "message": "குறிப்புகளைச் சேமிக்க இன்னும் ஒரு அனுமதி தேவை. அனுமதிக்க மீண்டும் இணைக்கவும்."
+  },
+  "reconnectButton": {
+    "message": "மீண்டும் இணை"
+  },
+  "pendingLine": {
+    "message": "$COUNT$ ஆஃப்லைனில் சேமிக்கப்பட்டது, முடிந்தவுடன் அனுப்பப்படும்",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "scope_notes_capture": {
+    "message": "குறிப்புகளைச் சேமிப்பது (அவற்றை மீண்டும் படிக்க முடியாது)"
+  },
+  "menuAddImage": {
+    "message": "படம் அல்லது ஸ்கிரீன்ஷாட் சேர்…"
+  },
+  "addImage": {
+    "message": "படம் அல்லது ஸ்கிரீன்ஷாட் சேர்"
+  },
+  "imgPageTitle": {
+    "message": "SciSketch-இல் படத்தைச் சேர்"
+  },
+  "imgDropHere": {
+    "message": "படத்தை இங்கே விடுங்கள், அல்லது கோப்பைத் தேர்ந்தெடுங்கள்"
+  },
+  "imgChoose": {
+    "message": "கோப்பைத் தேர்ந்தெடு"
+  },
+  "imgPasteHint": {
+    "message": "ஸ்கிரீன்ஷாட் எடுத்தீர்களா? இந்த சாளரத்தில் எங்கும் Ctrl+V (Mac-இல் ⌘V) அழுத்தி ஒட்டுங்கள்."
+  },
+  "imgFormats": {
+    "message": "PNG, JPEG, GIF அல்லது WebP, 10 MB வரை"
+  },
+  "imgRemove": {
+    "message": "நீக்கு"
+  },
+  "imgTitleLabel": {
+    "message": "தலைப்பு (விருப்பம்)"
+  },
+  "imgWhyLabel": {
+    "message": "ஏன் சேமிக்கிறீர்கள்? (விருப்பம்)"
+  },
+  "imgNotebookLabel": {
+    "message": "இதில் சேமி"
+  },
+  "imgSave": {
+    "message": "படத்தைச் சேமி"
+  },
+  "imgSaving": {
+    "message": "சேமிக்கிறது…"
+  },
+  "imgSaved": {
+    "message": "சேமிக்கப்பட்டது. இன்னொரு படத்தைச் சேர்க்கலாம்."
+  },
+  "imgSavedExisting": {
+    "message": "இந்தப் படம் ஏற்கனவே சேமிக்கப்பட்டுள்ளது."
+  },
+  "imgInbox": {
+    "message": "இன்பாக்ஸ்"
+  },
+  "imgChooseFirst": {
+    "message": "முதலில் ஒரு படத்தைத் தேர்ந்தெடுக்கவும் அல்லது ஒட்டவும்."
+  },
+  "imgErrType": {
+    "message": "PNG, JPEG, GIF, WebP படங்களை மட்டுமே சேமிக்க முடியும்."
+  },
+  "imgErrSize": {
+    "message": "அந்தப் படம் 10 MB-ஐ விடப் பெரியது."
+  },
+  "imgErrStorage": {
+    "message": "உங்கள் SciSketch சேமிப்பகம் நிரம்பிவிட்டது."
+  },
+  "imgErrOffline": {
+    "message": "SciSketch-ஐ அடைய முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்."
+  },
+  "imgErrGeneric": {
+    "message": "படத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயலுங்கள்."
+  },
+  "imgErrSignedOut": {
+    "message": "நீங்கள் வெளியேறிவிட்டீர்கள். நீட்சியைத் திறந்து மீண்டும் இணையுங்கள்."
   }
 }

@@ -27,7 +27,17 @@
     <h1 data-i18n="connectedTitle"></h1>
     <p class="account"><strong id="account-name"></strong><br><span id="account-email" class="muted"></span></p>
     <p class="muted" id="account-scope"></p>
-    <button id="disconnect" class="secondary" type="button" data-i18n="disconnectButton"></button>
+    <div id="capture-ready" hidden>
+      <p class="hint" data-i18n="captureHint"></p>
+      <button id="open-notes" class="primary" type="button" data-i18n="openNotes"></button>
+      <button id="add-image" class="secondary spaced" type="button" data-i18n="addImage"></button>
+      <p id="pending-line" class="muted pending" hidden></p>
+    </div>
+    <div id="capture-reconnect" hidden>
+      <p class="warn" data-i18n="reconnectNeeded"></p>
+      <button id="reconnect" class="primary" type="button" data-i18n="reconnectButton"></button>
+    </div>
+    <button id="disconnect" class="secondary spaced" type="button" data-i18n="disconnectButton"></button>
     <p id="signedin-error" class="error" role="alert" hidden></p>
   </main>
 
