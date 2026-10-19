@@ -34,6 +34,27 @@ Select text on any page (or right-click a link, an image, or the page), choose *
 - The picture is stored as one of your uploads (it also shows in the editor's Uploads panel and counts toward your storage). Saving the same picture twice returns the existing note. A picture is not queued when you are offline (it can be large): the popup or badge tells you, and you try again.
 - The popup never holds your sign-in: it hands the picture to the background worker, which uploads it.
 
+## The extension id and the redirect address
+
+Sign-in ends with the browser being sent back to an address like `https://lkngjfmdnkfnbefebbmgpmmllcdbjkch.chromiumapp.org/cb`. It has three parts:
+
+| Part | What it is |
+| :-- | :-- |
+| `lkngjfmdnkfnbefebbmgpmmllcdbjkch` | The **extension id**. `npm run keygen` makes an RSA key pair once: the private half stays in `.dev-key/` (git-ignored, never committed), the public half is put in the manifest as `key`. Chrome derives the id from the public key (SHA-256, written as the letters a to p), so the same key gives the same id on every machine and every reload. Without the key an unpacked extension gets a new random id each time it is loaded. |
+| `chromiumapp.org` | A name Chrome reserves for extensions. It never resolves on the internet: when the sign-in window (`chrome.identity.launchWebAuthFlow`) is redirected to `https://<id>.chromiumapp.org/...`, Chrome catches the navigation and hands the full URL to the extension instead of loading it. |
+| `/cb` | A path this extension chose: `src/lib/auth.js` builds the address with `chrome.identity.getRedirectURL('cb')`. Chrome appends `?code=...&state=...`; the extension reads the one-time code, swaps it for tokens at `/oauth/token` using PKCE, and no page is ever shown. |
+
+**Why the server must be told about it.** The authorization server only redirects to addresses it knows and matches them exactly; otherwise anyone could have the approval code sent to a site they control. `OAUTH_EXTENSION_REDIRECT_URIS` (an environment variable of `scisketch-server`, set in the `.env` used by docker compose locally and in Render for the live site) lists the addresses allowed for the built-in `scisketch-extension` client. The same variable also lets the server accept the extension's own origin (`chrome-extension://<id>`) on `/mcp`.
+
+**It is not a secret.** Anyone can read an extension's id. What protects the sign-in is PKCE plus the exact-match rule above.
+
+**When the id changes** (then update `OAUTH_EXTENSION_REDIRECT_URIS` and restart or redeploy the server):
+- you delete `.dev-key/` and run `npm run keygen` again;
+- you publish to the Chrome Web Store, which assigns its own id unless you upload with the same key. Add the new `https://<id>.chromiumapp.org/cb` to the same variable, comma-separated, so both builds keep working;
+- you build on another machine without the `.dev-key/` folder (the id will not match; copy the folder over, never commit it).
+
+To see the id of your current key, look at the extension's card in `chrome://extensions` (the redirect address is `https://<that id>.chromiumapp.org/cb`). `npm run keygen` prints the id and address only when it creates a new key; if one exists it just says so and changes nothing.
+
 ## Run it locally
 
 ```bash
