@@ -41,6 +41,29 @@
     <p id="signedin-error" class="error" role="alert" hidden></p>
   </main>
 
+  <main id="view-image" hidden>
+    <button id="image-back" class="back" type="button"><span aria-hidden="true">&larr;</span> <span data-i18n="imgBack"></span></button>
+    <h1 id="image-heading" data-i18n="addImage"></h1>
+    <div class="image-form">
+      <div id="drop" class="drop">
+        <img id="preview" class="preview" alt="" hidden>
+        <p id="drop-lead" class="lead" data-i18n="imgDropHere"></p>
+        <button id="choose" class="primary compact" type="button" data-i18n="imgChoose"></button>
+        <p class="small muted" data-i18n="imgPasteHint"></p>
+        <p class="small muted" data-i18n="imgFormats"></p>
+        <input id="file" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+      </div>
+      <label for="image-title" data-i18n="imgTitleLabel"></label>
+      <input id="image-title" maxlength="300">
+      <label for="image-why" data-i18n="imgWhyLabel"></label>
+      <input id="image-why" maxlength="300">
+      <label for="image-notebook" data-i18n="imgNotebookLabel"></label>
+      <select id="image-notebook"></select>
+      <p id="image-message" role="status" aria-live="polite"></p>
+      <button id="save-image" class="primary" type="button" data-i18n="imgSave" disabled></button>
+    </div>
+  </main>
+
   <script type="module" src="popup.js"></script>
 </body>
 </html>

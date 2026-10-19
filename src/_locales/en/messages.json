@@ -59,7 +59,7 @@
     "message": "Reconnect to SciSketch (needed to save notes)…"
   },
   "captureHint": {
-    "message": "Select text on any page, right-click, and choose Save to SciSketch, then pick a notebook. Right-click a picture to save it too, or use the button below to add a screenshot."
+    "message": "Select text on any page, right-click, and choose Save to SciSketch, then pick a notebook. Right-click a picture to save it too, or choose Add an image or screenshot below."
   },
   "openNotes": {
     "message": "Open my notes"
@@ -87,9 +87,6 @@
   "addImage": {
     "message": "Add an image or screenshot"
   },
-  "imgPageTitle": {
-    "message": "Add an image to SciSketch"
-  },
   "imgDropHere": {
     "message": "Drop a picture here, or choose a file"
   },
@@ -101,9 +98,6 @@
   },
   "imgFormats": {
     "message": "PNG, JPEG, GIF or WebP, up to 10 MB"
-  },
-  "imgRemove": {
-    "message": "Remove"
   },
   "imgTitleLabel": {
     "message": "Title (optional)"
@@ -149,5 +143,8 @@
   },
   "imgErrSignedOut": {
     "message": "You were signed out. Open the extension and connect again."
+  },
+  "imgBack": {
+    "message": "Back"
   }
 }

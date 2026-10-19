@@ -87,9 +87,6 @@
   "addImage": {
     "message": "चित्र या स्क्रीनशॉट जोड़ें"
   },
-  "imgPageTitle": {
-    "message": "SciSketch में चित्र जोड़ें"
-  },
   "imgDropHere": {
     "message": "चित्र यहाँ छोड़ें, या फ़ाइल चुनें"
   },
@@ -101,9 +98,6 @@
   },
   "imgFormats": {
     "message": "PNG, JPEG, GIF या WebP, 10 MB तक"
-  },
-  "imgRemove": {
-    "message": "हटाएँ"
   },
   "imgTitleLabel": {
     "message": "शीर्षक (वैकल्पिक)"
@@ -149,5 +143,8 @@
   },
   "imgErrSignedOut": {
     "message": "आप साइन आउट हो गए। एक्सटेंशन खोलकर फिर से जुड़ें।"
+  },
+  "imgBack": {
+    "message": "वापस"
   }
 }

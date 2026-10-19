@@ -2,14 +2,15 @@
 // user connect or disconnect. It holds no tokens; everything goes through the background worker.
 
 import { config } from '../lib/config.js';
+import { createImageForm } from './imageform.js';
 
 const t = (key, subs) => chrome.i18n.getMessage(key, subs) || key;
 const $ = (id) => document.getElementById(id);
-const views = ['loading', 'signedout', 'signedin'];
+const views = ['loading', 'signedout', 'signedin', 'image'];
 
-const ask = (type) =>
+const ask = (message) =>
   new Promise((resolve) => {
-    chrome.runtime.sendMessage({ type }, (reply) => {
+    chrome.runtime.sendMessage(typeof message === 'string' ? { type: message } : message, (reply) => {
       resolve(chrome.runtime.lastError ? { ok: false, error: 'failed' } : reply ?? { ok: false, error: 'failed' });
     });
   });
@@ -63,7 +64,26 @@ async function render() {
     : '';
   $('signedin-error').hidden = true;
   show('signedin');
+  if (canCapture) {
+    imageForm.loadNotebooks();
+    // The right-click entry "Add an image or screenshot…" opens the popup straight on the picture form.
+    const wanted = await takeRequestedView();
+    if (wanted === 'image') show('image');
+  }
 }
+
+/** The background worker leaves a note here when the popup was opened for one particular view. Read once. */
+async function takeRequestedView() {
+  try {
+    const { popupView } = await chrome.storage.session.get('popupView');
+    if (popupView) await chrome.storage.session.remove('popupView');
+    return popupView || null;
+  } catch {
+    return null;
+  }
+}
+
+const imageForm = createImageForm({ ask, t });
 
 document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
 document.documentElement.lang = chrome.i18n.getUILanguage();
@@ -85,10 +105,8 @@ $('open-notes').addEventListener('click', () => {
   window.close();
 });
 
-$('add-image').addEventListener('click', () => {
-  chrome.windows.create({ url: chrome.runtime.getURL('imagecapture/imagecapture.html'), type: 'popup', width: 500, height: 700 });
-  window.close();
-});
+$('add-image').addEventListener('click', () => show('image'));
+$('image-back').addEventListener('click', () => show('signedin'));
 
 $('reconnect').addEventListener('click', async () => {
   const button = $('reconnect');

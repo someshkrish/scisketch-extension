@@ -7,6 +7,7 @@
   --muted: #5b6b63;
   --ink: #1e2b26;
   --danger: #b91c1c;
+  --panel: #ffffff;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -18,12 +19,13 @@
     --muted: #9db0a6;
     --ink: #e7efea;
     --danger: #e08993;
+    --panel: #202c26;
     color-scheme: dark;
   }
 }
 * { box-sizing: border-box; }
 body {
-  width: 320px;
+  width: 420px;
   margin: 0;
   background: var(--surface);
   color: var(--ink);
@@ -52,3 +54,21 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pending { margin: 8px 0 0; font-size: 12px; }
 button.spaced { margin-top: 12px; }
 .detail { color: var(--muted); word-break: break-word; }
+
+[hidden] { display: none !important; }
+/* The image form. */
+.image-form { margin-top: 4px; }
+button.back { width: auto; border: none; padding: 0 0 8px; font-weight: 600; font-size: 12.5px; color: var(--accent); }
+.drop { border: 2px dashed var(--border); border-radius: 12px; padding: 12px 10px; text-align: center; background: var(--panel); }
+.drop.over { border-color: var(--accent); }
+.lead { font-weight: 600; margin: 0 0 8px; overflow-wrap: anywhere; }
+.small { font-size: 11.5px; margin: 8px 0 0; }
+img.preview { display: block; max-width: 100%; max-height: 160px; margin: 0 auto 10px; border-radius: 8px; object-fit: contain; }
+button.compact { width: auto; padding: 6px 12px; }
+.image-form label { display: block; font-weight: 600; font-size: 12px; margin: 10px 0 3px; }
+.image-form input, .image-form select {
+  width: 100%; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px;
+}
+#image-message { min-height: 1.3em; margin: 10px 0 8px; }
+#image-message.error { color: var(--danger); }
+#image-message.ok { color: var(--accent); font-weight: 600; }

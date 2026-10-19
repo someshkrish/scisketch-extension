@@ -25,14 +25,14 @@ Select text on any page (or right-click a link, an image, or the page), choose *
 - What is sent: the selection (or the link / image link / page), the page's title, and, when the page publishes them (Google Scholar style `citation_*` tags), its DOI, authors, journal and year, so the note can be cited. Nothing else on the page is read.
 - Retried safely: every save has its own id, so a retry after a dropped connection can never create a duplicate. Offline saves wait in extension storage (at most 50) and go out on the next start or every ten minutes.
 - It can add notes but never read them back: the extension holds the `notes:capture` permission only. If you connected before this existed, the menu shows **Reconnect to SciSketch** once.
-- Code: `src/lib/capture.js` (what to save, sending, the retry queue, picture upload), `src/lib/menu.js` (the menu), `src/background.js` (wiring), `src/imagecapture/` (the image window).
+- Code: `src/lib/capture.js` (what to save, sending, the retry queue, picture upload), `src/lib/menu.js` (the menu), `src/background.js` (wiring), `src/popup/imageform.js` (the picture form in the popup).
 
 ### Pictures and screenshots
 
-- **Add an image or screenshot…** (right-click menu, or the button in the toolbar popup) opens a small window. Choose a file, drag one onto it, or take a screenshot (it lands on the clipboard) and press Ctrl+V / ⌘V in that window. Pick a notebook (or Inbox), optionally a title and why you are saving it, then **Save image**. PNG, JPEG, GIF or WebP up to 10 MB.
+- **Add an image or screenshot** is its own screen in the toolbar popup: the popup first shows **Open my notes**, **Add an image or screenshot** and **Disconnect**, and the form (with a Back button) appears only after you choose **Add an image or screenshot**. The right-click entry **Add an image or screenshot…** opens the popup straight on that screen (the background worker leaves a one-time note in `chrome.storage.session`). Choose a file, drag one onto the box, or take a screenshot (it lands on the clipboard) and press Ctrl+V / ⌘V in the popup. Pick a notebook (or Inbox), optionally a title and why you are saving it, then **Save image**. PNG, JPEG, GIF or WebP up to 10 MB. Once a picture is chosen the box shows a preview and its name (nothing is drawn while no picture is chosen), and the form empties itself once the picture is saved. Opening the popup from the menu needs Chrome 127 or newer; on older versions the same form opens in a small window.
 - **Right-click a picture on a page** saves the picture itself when the page lets the extension read it (it is fetched from inside the page, with your cookies). Many sites block that for pictures from another domain; then a link to the picture is saved instead, as before.
-- The picture is stored as one of your uploads (it also shows in the editor's Uploads panel and counts toward your storage). Saving the same picture twice returns the existing note. A picture is not queued when you are offline (it can be large): the window or badge tells you, and you try again.
-- The window never holds your sign-in: it hands the picture to the background worker, which uploads it.
+- The picture is stored as one of your uploads (it also shows in the editor's Uploads panel and counts toward your storage). Saving the same picture twice returns the existing note. A picture is not queued when you are offline (it can be large): the popup or badge tells you, and you try again.
+- The popup never holds your sign-in: it hands the picture to the background worker, which uploads it.
 
 ## Run it locally
 

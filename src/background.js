@@ -79,11 +79,17 @@ function showResult(result) {
   else flash('!', '#B91C1C');
 }
 
-const IMAGE_PAGE = 'imagecapture/imagecapture.html';
-
-/** The small window where a picture is chosen, dropped or pasted (a screenshot on the clipboard). */
-function openImageWindow() {
-  chrome.windows.create({ url: chrome.runtime.getURL(IMAGE_PAGE), type: 'popup', width: 500, height: 700 });
+/**
+ * The picture form is a view of the toolbar popup, so the menu entry opens the popup on it. Older Chrome versions (before 127) or a
+ * window that cannot show it refuse openPopup; then the same page opens in a small window instead.
+ */
+async function openImageForm() {
+  try {
+    await chrome.storage.session.set({ popupView: 'image' });   // the popup reads this once and opens on the picture form
+    await chrome.action.openPopup();
+  } catch {
+    chrome.windows.create({ url: chrome.runtime.getURL('popup/popup.html'), type: 'popup', width: 380, height: 660 });
+  }
 }
 
 async function onMenuClick(info, tab) {
@@ -94,7 +100,7 @@ async function onMenuClick(info, tab) {
     return;
   }
   if (choice.action === 'image') {
-    openImageWindow();
+    await openImageForm();
     return;
   }
   if (choice.action === 'sign-in') {

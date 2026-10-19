@@ -87,9 +87,6 @@
   "addImage": {
     "message": "படம் அல்லது ஸ்கிரீன்ஷாட் சேர்"
   },
-  "imgPageTitle": {
-    "message": "SciSketch-இல் படத்தைச் சேர்"
-  },
   "imgDropHere": {
     "message": "படத்தை இங்கே விடுங்கள், அல்லது கோப்பைத் தேர்ந்தெடுங்கள்"
   },
@@ -101,9 +98,6 @@
   },
   "imgFormats": {
     "message": "PNG, JPEG, GIF அல்லது WebP, 10 MB வரை"
-  },
-  "imgRemove": {
-    "message": "நீக்கு"
   },
   "imgTitleLabel": {
     "message": "தலைப்பு (விருப்பம்)"
@@ -149,5 +143,8 @@
   },
   "imgErrSignedOut": {
     "message": "நீங்கள் வெளியேறிவிட்டீர்கள். நீட்சியைத் திறந்து மீண்டும் இணையுங்கள்."
+  },
+  "imgBack": {
+    "message": "பின்செல்"
   }
 }
