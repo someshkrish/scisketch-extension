@@ -15,7 +15,7 @@ const config = {
 const REDIRECT = 'https://abc.chromiumapp.org/cb';
 
 /** A fake browser + server: records requests, answers the token endpoint from a script. */
-function harness({ webAuth, tokenReplies = [], apiReplies = [] } = {}) {
+function harness({ webAuth, tokenReplies = [], apiReplies = [], cfg = config } = {}) {
   const storage = {};
   const calls = { token: [], revoke: [], api: [], authUrls: [] };
   const clock = { t: 1_000_000 };
@@ -33,20 +33,20 @@ function harness({ webAuth, tokenReplies = [], apiReplies = [] } = {}) {
   };
   const json = (status, body) => ({ ok: status < 400, status, json: async () => body });
   const fetch = async (url, init = {}) => {
-    if (url === config.tokenEndpoint) {
+    if (url === cfg.tokenEndpoint) {
       const form = Object.fromEntries(new URLSearchParams(init.body));
       calls.token.push(form);
       const reply = tokenReplies.shift();
       return json(reply.status ?? 200, reply.body);
     }
-    if (url === config.revocationEndpoint) { calls.revoke.push(Object.fromEntries(new URLSearchParams(init.body))); return json(200, {}); }
+    if (url === cfg.revocationEndpoint) { calls.revoke.push(Object.fromEntries(new URLSearchParams(init.body))); return json(200, {}); }
     calls.api.push({ url, auth: init.headers?.Authorization });
     const reply = apiReplies.shift() ?? { status: 200, body: {} };
     return json(reply.status, reply.body);
   };
   // Same guarantee as navigator.locks: one holder at a time, in order.
   const locks = { request: (_name, fn) => { const run = queue.then(fn); queue = run.catch(() => {}); return run; } };
-  const auth = createAuth({ chrome, fetch, config, locks, now: () => clock.t });
+  const auth = createAuth({ chrome, fetch, config: cfg, locks, now: () => clock.t });
   return { auth, storage, calls, clock };
 }
 
@@ -84,6 +84,15 @@ test('signIn refuses a response from a different server (iss)', async () => {
   const h = harness({ webAuth: approve({ iss: 'https://evil.test' }), tokenReplies: [tokens(1)] });
   await assert.rejects(h.auth.signIn(), /unexpected server/);
   assert.equal(h.calls.token.length, 0);
+});
+
+test('the issuer, not the API address, is what the response must name (live: web origin vs /api)', async () => {
+  const live = { ...config, apiBase: 'https://web.test/api', issuer: 'https://web.test', tokenEndpoint: 'https://web.test/oauth/token', revocationEndpoint: 'https://web.test/oauth/revoke', mcpEndpoint: 'https://web.test/mcp' };
+  const ok = harness({ cfg: live, webAuth: approve({ iss: 'https://web.test/' }), tokenReplies: [tokens(1)] });
+  await ok.auth.signIn();
+  assert.equal(ok.calls.token.length, 1);
+  const wrong = harness({ cfg: live, webAuth: approve({ iss: 'https://web.test/api' }), tokenReplies: [tokens(1)] });
+  await assert.rejects(wrong.auth.signIn(), /unexpected server/);
 });
 
 test('Cancel on the consent page, or closing the window, is a CancelledError', async () => {

@@ -3,6 +3,7 @@
 export const config = {
   clientId: 'scisketch-extension',
   apiBase: 'http://localhost:8080',
+  issuer: 'http://localhost:8080',
   authorizationEndpoint: 'http://localhost:3000/oauth/authorize',
   tokenEndpoint: 'http://localhost:8080/oauth/token',
   revocationEndpoint: 'http://localhost:8080/oauth/revoke',

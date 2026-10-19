@@ -87,9 +87,10 @@ export function createAuth({ chrome, fetch, config, locks, now = () => Date.now(
 
     const params = new URL(responseUrl).searchParams;
     if (params.get('state') !== state) throw new Error('Sign-in response did not match the request');
-    // RFC 9207: the response names the server it came from; refuse a different one.
+    // RFC 9207: the response names the server it came from (the OAuth issuer, which on the live site is the web origin
+    // while the REST API sits under /api); refuse a different one.
     const iss = params.get('iss');
-    if (iss && stripSlash(iss) !== stripSlash(config.apiBase)) throw new Error('Sign-in response came from an unexpected server');
+    if (iss && stripSlash(iss) !== stripSlash(config.issuer ?? config.apiBase)) throw new Error('Sign-in response came from an unexpected server');
     if (params.get('error') === 'access_denied') throw new CancelledError();
     if (params.get('error')) throw new Error(params.get('error_description') || params.get('error'));
     const code = params.get('code');

@@ -45,6 +45,7 @@ function makeConfig(api, web, issuer) {
   return {
     clientId: 'scisketch-extension',
     apiBase: api,
+    issuer,
     authorizationEndpoint: `${web}/oauth/authorize`,
     tokenEndpoint: `${issuer}/oauth/token`,
     revocationEndpoint: `${issuer}/oauth/revoke`,
