@@ -34,6 +34,16 @@ Select text on any page (or right-click a link, an image, or the page), choose *
 - The picture is stored as one of your uploads (it also shows in the editor's Uploads panel and counts toward your storage). Saving the same picture twice returns the existing note. A picture is not queued when you are offline (it can be large): the popup or badge tells you, and you try again.
 - The popup never holds your sign-in: it hands the picture to the background worker, which uploads it.
 
+## YouTube videos and moments
+
+On a YouTube watch page (`youtube.com/watch?v=…`, `youtu.be/…`, `/live/…`) the popup shows the video (title and channel, read from the page) above the other actions. **Mark this moment** adds the player's current time; you can also type a time ("1:23", "1:02:03", "83"), give each moment a short label, and press the time chip to jump the player there. **Save video** sends an ordinary link note: the clean address (`https://www.youtube.com/watch?v=ID`) as the link, and as its text `Timestamps:` followed by one line per moment, `- 1:23 label: https://www.youtube.com/watch?v=ID&t=83s`, so an assistant reading the note can open the video at each point (the web app's Add a note dialog writes the same shape). **What Claude will see** previews it first. Saving again makes another note with only the new moments; the moments already saved show greyed.
+
+- **Mark without opening the popup:** a popup closes when you click the page, so the shortcut (`Alt+Shift+M`, change it at `chrome://extensions/shortcuts`) marks the playhead directly and the toolbar icon shows how many moments are waiting. The moments wait in a draft per video (`chrome.storage.session`, dropped after 24 hours or when saved) and are restored when the popup opens.
+- **What is not offered:** moments during an ad (the ad's time would be saved), on a live stream (time is not a fixed place; only the link is saved) and on Shorts (saved as a plain link). A right-click on a watch page saves the whole video as a plain link at the clean address.
+- **What the extension reads:** from the YouTube tab only the title, channel, current time, length and whether an ad or a live stream is showing (`collectVideoState`, plain values only), through the `activeTab` access the toolbar click or the shortcut grants; it adds no host permission. It makes no request to YouTube (no thumbnail is loaded) and talks only to SciSketch.
+- **"Already saved":** the extension holds `notes:capture` only and can never read a note back, so the popup remembers what this browser itself sent (`chrome.storage.local`, `savedVideos`, the newest 200 videos), since the server cannot tell it and shows those moments greyed.
+- Code: `src/lib/youtube.js` (address parsing, times, request, the in-page readers, draft and saved stores), `src/popup/videoview.js` (the view), `src/background.js` (`notes:saveVideo`, the shortcut and badge; no server change), `test/youtube.test.mjs`.
+
 ## The extension id and the redirect address
 
 Sign-in ends with the browser being sent back to an address like `https://lkngjfmdnkfnbefebbmgpmmllcdbjkch.chromiumapp.org/cb`. It has three parts:

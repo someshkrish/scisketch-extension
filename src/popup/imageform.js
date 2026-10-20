@@ -101,12 +101,12 @@ export function createImageForm({ ask, t, root = document }) {
     }
   }
 
-  /** Fills the "Save to" list with Inbox and the notebooks (names only). */
-  async function loadNotebooks() {
+  /** Fills the "Save to" list with Inbox and the notebooks (names only); `known` is a list the caller already fetched. */
+  async function loadNotebooks(known) {
     const select = $('image-notebook');
     const keep = select.value;
     select.replaceChildren(new Option(t('imgInbox'), ''));
-    const reply = await ask({ type: 'notes:targets' });
+    const reply = known ? { ok: true, data: { notebooks: known } } : await ask({ type: 'notes:targets' });
     if (reply.ok) reply.data.notebooks.forEach((nb) => select.append(new Option(nb.name, nb.id)));
     if ([...select.options].some((o) => o.value === keep)) select.value = keep;
   }

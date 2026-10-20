@@ -146,5 +146,185 @@
   },
   "imgBack": {
     "message": "பின்செல்"
+  },
+  "vidMark": {
+    "message": "இந்த நொடியைக் குறி"
+  },
+  "vidMoments": {
+    "message": "குறிக்கப்பட்ட நொடிகள்"
+  },
+  "vidAddTimeLabel": {
+    "message": "நேரத்தை கைமுறையாகச் சேர்"
+  },
+  "vidAddTimePlaceholder": {
+    "message": "நேரம் சேர், எ.கா. 1:23 அல்லது 1:02:03"
+  },
+  "vidAddButton": {
+    "message": "சேர்"
+  },
+  "vidTimeInvalid": {
+    "message": "வீடியோவுக்குள் உள்ள நேரத்தை உள்ளிடவும், எ.கா. 1:23."
+  },
+  "vidAlready": {
+    "message": "$TIME$ ஏற்கனவே குறிக்கப்பட்டுள்ளது",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "vidMax": {
+    "message": "ஒரு வீடியோவுக்கு 50 நொடிகள் வரை"
+  },
+  "vidNoMoments": {
+    "message": "இன்னும் நொடிகள் இல்லை. ஒன்றைக் குறிக்கவும், அல்லது முழு வீடியோவையும் சேமிக்கவும்."
+  },
+  "vidLabelPlaceholder": {
+    "message": "இங்கே என்ன நடக்கிறது? (விருப்பம்)"
+  },
+  "vidLabelFor": {
+    "message": "$TIME$ க்கான விளக்கம்",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "vidRemove": {
+    "message": "$TIME$ ஐ நீக்கு",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "vidJump": {
+    "message": "வீடியோவை இங்கே நகர்த்து"
+  },
+  "vidSavedTag": {
+    "message": "சேமிக்கப்பட்டது"
+  },
+  "vidWhyPlaceholder": {
+    "message": "எ.கா. ஸ்லைடு 4க்கான செயல்முறை"
+  },
+  "vidPreview": {
+    "message": "Claude என்ன பார்க்கும்"
+  },
+  "vidSaveWhole": {
+    "message": "வீடியோவைச் சேமி (முழு வீடியோ)"
+  },
+  "vidSaveMoments": {
+    "message": "வீடியோவைச் சேமி · புதிய நொடிகள்: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "vidSaveNothing": {
+    "message": "சேமிக்க புதியது எதுவுமில்லை"
+  },
+  "vidSaveLive": {
+    "message": "இந்த நேரலைக்கான இணைப்பைச் சேமி"
+  },
+  "vidSaveShort": {
+    "message": "இந்த Short இன் இணைப்பைச் சேமி"
+  },
+  "vidBannerDraft": {
+    "message": "வரைவு மீட்கப்பட்டது. இதுவரை குறித்த நொடிகள்: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "vidBannerSaved": {
+    "message": "இந்த வீடியோவை $DATE$ அன்று $COUNT$ நொடிகளுடன் சேமித்தீர்கள். புதிய நொடிகள் மற்றொரு குறிப்பாகச் சேமிக்கப்படும்.",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "vidBannerAd": {
+    "message": "விளம்பரம் ஓடுகிறது. வீடியோ தொடரும் வரை குறிப்பது நிறுத்தப்பட்டுள்ளது; விளம்பரத்தின் நேரம் சேமிக்கப்படாது."
+  },
+  "vidBannerLive": {
+    "message": "நேரலை: நேரம் வீடியோவில் நிலையான இடம் அல்ல என்பதால் நொடிகளைக் குறிக்க முடியாது. இணைப்பு மட்டுமே சேமிக்கப்படும்."
+  },
+  "vidBannerShort": {
+    "message": "Shorts இல் குதித்துச் செல்லும் நொடிகள் இல்லை. இணைப்பை மட்டும் வைத்துக்கொள்ளலாம்."
+  },
+  "vidBannerNoPlayer": {
+    "message": "பிளேயரைப் படிக்க முடியவில்லை. YouTube தாவலை மீண்டும் ஏற்றி, இதைத் திறக்கவும்."
+  },
+  "vidHintOpenVideo": {
+    "message": "நீங்கள் குறிக்கும் நொடிகளுடன் சேமிக்க ஒரு YouTube வீடியோவைத் திறக்கவும்."
+  },
+  "vidDoneSaved": {
+    "message": "வீடியோ சேமிக்கப்பட்டது"
+  },
+  "vidDoneUpdated": {
+    "message": "மேலும் நொடிகள் சேமிக்கப்பட்டன"
+  },
+  "vidDoneQueued": {
+    "message": "இந்த சாதனத்தில் சேமிக்கப்பட்டது"
+  },
+  "vidDoneQueuedBody": {
+    "message": "இணைப்பு இல்லை. இணையத்தில் இருக்கும்போது SciSketch க்கு தானாக அனுப்பப்படும்."
+  },
+  "vidDoneMoments": {
+    "message": "நொடிகள்: $COUNT$ · $WHERE$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "where": {
+        "content": "$2"
+      }
+    }
+  },
+  "vidDoneWhole": {
+    "message": "முழு வீடியோ · $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
+  },
+  "vidDoneHelp": {
+    "message": "நீங்கள் குறித்த நொடிகளுடன் இந்த வீடியோவை Claude இப்போது உங்கள் குறிப்புகள் வழியாகக் காணலாம். விளக்கங்களை எப்போது வேண்டுமானாலும் குறிப்புகள் பக்கத்தில் திருத்தலாம்."
+  },
+  "vidOpenInNotes": {
+    "message": "என் குறிப்புகளில் திற"
+  },
+  "vidMarkMore": {
+    "message": "மேலும் நொடிகளைக் குறி"
+  },
+  "vidErrLimit": {
+    "message": "குறிப்புகளின் வரம்பை அடைந்துவிட்டீர்கள். முதலில் சிலவற்றை நீக்கவும்."
+  },
+  "vidErrUrl": {
+    "message": "இந்த வீடியோ இணைப்பை SciSketch ஆல் பயன்படுத்த முடியவில்லை."
+  },
+  "vidErrGeneric": {
+    "message": "வீடியோவைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+  },
+  "vidTip": {
+    "message": "குறிப்பு: இந்தப் பாப்அப்பைத் திறக்காமல் நொடியைக் குறிக்க, பார்க்கும்போது $KEY$ அழுத்தவும். ஐகான் எத்தனை உள்ளன என்பதைக் காட்டும்.",
+    "placeholders": {
+      "key": {
+        "content": "$1"
+      }
+    }
+  },
+  "vidTipNoKey": {
+    "message": "குறிப்பு: இந்தப் பாப்அப்பைத் திறக்காமல் நொடிகளைக் குறிக்க chrome://extensions/shortcuts இல் ஒரு குறுக்குவழியை அமைக்கவும்."
+  },
+  "cmdMarkMoment": {
+    "message": "YouTube வீடியோவின் தற்போதைய நொடியைக் குறி"
   }
 }

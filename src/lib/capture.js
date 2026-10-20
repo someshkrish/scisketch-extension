@@ -1,4 +1,5 @@
 import { SignedOutError } from './auth.js';
+import { cleanVideoTitle, parseVideoUrl, watchUrl } from './youtube.js';
 
 // Saving a note from a web page: work out what the user selected, read what the page says about itself (for
 // citations), send it to SciSketch, and keep it for a retry when the network is down. A retry can never
@@ -50,8 +51,8 @@ const clean = (obj) => Object.fromEntries(Object.entries(obj).filter(([, v]) => 
 
 /**
  * What to save for a right-click. `info` is the context-menu event, `tab` the page, `meta` what collectPageMeta found.
- * A selection becomes a text note; a link or an image becomes a link note; the bare page becomes a paper note when it
- * has a DOI (title, authors and abstract come along) and a link note otherwise.
+ * A selection becomes a text note; a link or an image becomes a link note; the bare page becomes a link note at the clean address on a YouTube
+ * watch page, a paper note when it has a DOI (title, authors and abstract come along) and a link note otherwise.
  */
 export function buildNote(info, tab, meta = {}) {
   const pageUrl = info.pageUrl || tab?.url || '';
@@ -68,6 +69,11 @@ export function buildNote(info, tab, meta = {}) {
   }
   if (info.linkUrl) {
     return { kind: 'LINK', sourceUrl: info.linkUrl, sourceMeta: clean({ pageTitle, siteName: meta.siteName }) };
+  }
+  const video = parseVideoUrl(pageUrl);
+  if (video && video.type === 'watch') {
+    // The whole video, no moments, at its clean address: the same note the popup's "Save video" makes, so the two are one note.
+    return { kind: 'LINK', title: cleanVideoTitle(pageTitle) || undefined, sourceUrl: watchUrl(video.id), sourceMeta: clean({ pageTitle: cleanVideoTitle(pageTitle), siteName: 'YouTube' }) };
   }
   if (meta.doi) {
     return { kind: 'PAPER', title: pageTitle || meta.title, bodyMd: meta.description || undefined, sourceUrl: pageUrl, sourceMeta };

@@ -3,6 +3,7 @@
 
 import { config } from '../lib/config.js';
 import { createImageForm } from './imageform.js';
+import { createVideoView } from './videoview.js';
 
 const t = (key, subs) => chrome.i18n.getMessage(key, subs) || key;
 const $ = (id) => document.getElementById(id);
@@ -65,10 +66,14 @@ async function render() {
   $('signedin-error').hidden = true;
   show('signedin');
   if (canCapture) {
-    imageForm.loadNotebooks();
+    const targets = await ask({ type: 'notes:targets' });
+    const notebooks = targets.ok ? targets.data.notebooks : [];
+    imageForm.loadNotebooks(notebooks);
+    videoView.loadNotebooks(notebooks);
     // The right-click entry "Add an image or screenshot…" opens the popup straight on the picture form.
     const wanted = await takeRequestedView();
     if (wanted === 'image') show('image');
+    else await videoView.start(await activeTab());
   }
 }
 
@@ -83,9 +88,27 @@ async function takeRequestedView() {
   }
 }
 
+/** The tab the popup was opened on (the toolbar click grants this one tab to the extension). */
+async function activeTab() {
+  try {
+    return (await chrome.tabs.query({ active: true, currentWindow: true }))[0] ?? null;
+  } catch {
+    return null;
+  }
+}
+
 const imageForm = createImageForm({ ask, t });
+const videoView = createVideoView({
+  ask,
+  t,
+  chrome,
+  openNotes: () => { chrome.tabs.create({ url: config.notesUrl }); window.close(); },
+  needReconnect: () => { $('capture-ready').hidden = true; $('capture-reconnect').hidden = false; },
+});
 
 document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
 document.documentElement.lang = chrome.i18n.getUILanguage();
 
 $('connect').addEventListener('click', async () => {

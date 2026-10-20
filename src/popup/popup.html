@@ -28,6 +28,52 @@
     <p class="account"><strong id="account-name"></strong><br><span id="account-email" class="muted"></span></p>
     <p class="muted" id="account-scope"></p>
     <div id="capture-ready" hidden>
+      <p id="video-hint" class="muted" data-i18n="vidHintOpenVideo" hidden></p>
+      <section id="video" class="video" hidden>
+        <div id="video-edit">
+          <p id="video-banner" class="banner" role="status" hidden></p>
+          <div class="vcard">
+            <div class="vthumb" aria-hidden="true"><span id="video-duration" class="vdur"></span></div>
+            <div class="vmeta">
+              <p id="video-title" class="vtitle"></p>
+              <p id="video-channel" class="vchan"></p>
+              <p id="video-id" class="vid"></p>
+            </div>
+          </div>
+          <div id="video-moments-block">
+            <button id="video-mark" class="primary" type="button"><span class="live-dot" aria-hidden="true"></span><span id="video-mark-label"></span></button>
+            <div class="addtime">
+              <input id="video-time" inputmode="numeric" data-i18n-placeholder="vidAddTimePlaceholder" data-i18n-aria="vidAddTimeLabel">
+              <button id="video-addtime" type="button" data-i18n="vidAddButton"></button>
+            </div>
+            <p id="video-moment-message" class="small" role="alert" hidden></p>
+            <div class="sec"><b data-i18n="vidMoments"></b><span id="video-count"></span></div>
+            <ul id="video-list" class="pts"></ul>
+            <div id="video-empty" class="empty" data-i18n="vidNoMoments"></div>
+          </div>
+          <label for="video-notebook" data-i18n="imgNotebookLabel"></label>
+          <select id="video-notebook"></select>
+          <label for="video-why" data-i18n="imgWhyLabel"></label>
+          <input id="video-why" maxlength="300" data-i18n-placeholder="vidWhyPlaceholder">
+          <details id="video-preview-box">
+            <summary data-i18n="vidPreview"></summary>
+            <pre id="video-preview" class="prev"></pre>
+          </details>
+          <p id="video-message" role="status" aria-live="polite"></p>
+          <button id="video-save" class="primary" type="button" disabled></button>
+          <p id="video-tip" class="small muted tip"></p>
+        </div>
+        <div id="video-done" hidden>
+          <div id="video-done-box" class="done" role="status">
+            <div id="video-done-title" class="done-title"></div>
+            <div id="video-done-detail"></div>
+          </div>
+          <button id="video-open" class="primary" type="button" data-i18n="vidOpenInNotes"></button>
+          <button id="video-more" class="secondary spaced" type="button" data-i18n="vidMarkMore"></button>
+          <p class="small muted" data-i18n="vidDoneHelp"></p>
+        </div>
+        <div class="divider"></div>
+      </section>
       <p class="hint" data-i18n="captureHint"></p>
       <button id="open-notes" class="primary" type="button" data-i18n="openNotes"></button>
       <button id="add-image" class="secondary spaced" type="button" data-i18n="addImage"></button>

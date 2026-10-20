@@ -146,5 +146,185 @@
   },
   "imgBack": {
     "message": "Back"
+  },
+  "vidMark": {
+    "message": "Mark this moment"
+  },
+  "vidMoments": {
+    "message": "Moments"
+  },
+  "vidAddTimeLabel": {
+    "message": "Add a time manually"
+  },
+  "vidAddTimePlaceholder": {
+    "message": "Add a time, e.g. 1:23 or 1:02:03"
+  },
+  "vidAddButton": {
+    "message": "Add"
+  },
+  "vidTimeInvalid": {
+    "message": "Enter a time within the video, like 1:23."
+  },
+  "vidAlready": {
+    "message": "$TIME$ is already marked",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "vidMax": {
+    "message": "Up to 50 moments per video"
+  },
+  "vidNoMoments": {
+    "message": "No moments yet. Mark one, or just save the whole video."
+  },
+  "vidLabelPlaceholder": {
+    "message": "What happens here? (optional)"
+  },
+  "vidLabelFor": {
+    "message": "Label for $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "vidRemove": {
+    "message": "Remove $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "vidJump": {
+    "message": "Jump the video here"
+  },
+  "vidSavedTag": {
+    "message": "Saved"
+  },
+  "vidWhyPlaceholder": {
+    "message": "e.g. mechanism for slide 4"
+  },
+  "vidPreview": {
+    "message": "What Claude will see"
+  },
+  "vidSaveWhole": {
+    "message": "Save video (whole video)"
+  },
+  "vidSaveMoments": {
+    "message": "Save video · New moments: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "vidSaveNothing": {
+    "message": "Nothing new to save"
+  },
+  "vidSaveLive": {
+    "message": "Save link to this stream"
+  },
+  "vidSaveShort": {
+    "message": "Save link to this Short"
+  },
+  "vidBannerDraft": {
+    "message": "Draft restored. Moments marked so far: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "vidBannerSaved": {
+    "message": "You saved this video on $DATE$ with $COUNT$ moments. New moments are saved as another note.",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "vidBannerAd": {
+    "message": "An ad is playing. Marking is paused until the video resumes, so you never save an ad's time."
+  },
+  "vidBannerLive": {
+    "message": "Live stream: moments aren't available because the time isn't a fixed place in the video. Only the link is saved."
+  },
+  "vidBannerShort": {
+    "message": "Shorts don't have moments you can jump to. You can still keep the link."
+  },
+  "vidBannerNoPlayer": {
+    "message": "Could not read the player. Reload the YouTube tab, then open this again."
+  },
+  "vidHintOpenVideo": {
+    "message": "Open a YouTube video to save it with the moments you mark."
+  },
+  "vidDoneSaved": {
+    "message": "Video saved"
+  },
+  "vidDoneUpdated": {
+    "message": "More moments saved"
+  },
+  "vidDoneQueued": {
+    "message": "Saved on this device"
+  },
+  "vidDoneQueuedBody": {
+    "message": "No connection. It will be sent to SciSketch automatically when you're online."
+  },
+  "vidDoneMoments": {
+    "message": "Moments: $COUNT$ · $WHERE$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "where": {
+        "content": "$2"
+      }
+    }
+  },
+  "vidDoneWhole": {
+    "message": "Whole video · $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
+  },
+  "vidDoneHelp": {
+    "message": "Claude can now find this video, and the moments you marked, through your notes. Edit labels any time on the Notes page."
+  },
+  "vidOpenInNotes": {
+    "message": "Open in my notes"
+  },
+  "vidMarkMore": {
+    "message": "Mark more moments"
+  },
+  "vidErrLimit": {
+    "message": "You've reached your notes limit. Delete some first."
+  },
+  "vidErrUrl": {
+    "message": "SciSketch could not use this video link."
+  },
+  "vidErrGeneric": {
+    "message": "Could not save the video. Try again."
+  },
+  "vidTip": {
+    "message": "Tip: press $KEY$ while watching to mark a moment without opening this popup. The icon shows how many you have.",
+    "placeholders": {
+      "key": {
+        "content": "$1"
+      }
+    }
+  },
+  "vidTipNoKey": {
+    "message": "Tip: set a shortcut at chrome://extensions/shortcuts to mark moments without opening this popup."
+  },
+  "cmdMarkMoment": {
+    "message": "Mark the current moment of the YouTube video"
   }
 }

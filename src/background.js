@@ -2,6 +2,9 @@ import { config } from './lib/config.js';
 import { createAuth, SignedOutError, CancelledError } from './lib/auth.js';
 import { createCapture } from './lib/capture.js';
 import { MENU_CONTEXTS, menuModel, parseMenuId } from './lib/menu.js';
+import {
+  addMoment, buildShortNote, buildVideoNote, collectVideoState, createVideoStore, parseVideoUrl, watchUrl,
+} from './lib/youtube.js';
 
 // The only place that holds the SciSketch sign-in and the only place that saves notes. The popup asks it over
 // messages, so a refresh token is never spent from two places at once and a note is never sent twice.
@@ -13,6 +16,7 @@ const auth = createAuth({
   locks: navigator.locks,
 });
 const capture = createCapture({ chrome, auth, config, uuid: () => crypto.randomUUID() });
+const videos = createVideoStore({ chrome });
 
 const TARGETS_KEY = 'notebookTargets';
 const REFRESH_ALARM = 'refresh-notebooks';
@@ -153,6 +157,50 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 });
 chrome.contextMenus.onClicked.addListener(onMenuClick);
 
+// ---- marking a moment with the keyboard shortcut -----------------------------------------------
+
+const COUNT_COLOR = '#2F8F6A';
+
+/** The toolbar icon of one tab shows how many moments are marked in the video it is playing (nothing when none). */
+function showCount(tabId, count) {
+  chrome.action.setBadgeBackgroundColor({ tabId, color: COUNT_COLOR });
+  chrome.action.setBadgeText({ tabId, text: count ? String(count) : '' });
+}
+
+/** A short "!" on this tab's icon, then the count again. */
+function refuseMark(tabId, count) {
+  chrome.action.setBadgeBackgroundColor({ tabId, color: '#B91C1C' });
+  chrome.action.setBadgeText({ tabId, text: '!' });
+  setTimeout(() => showCount(tabId, count), 1800);
+}
+
+/**
+ * The shortcut marks the playhead of the YouTube video in the current tab without opening the popup (a popup closes the
+ * moment you click the page). The moment goes into that video's draft, which the popup shows the next time it opens.
+ * Chrome grants access to the current tab for the keypress itself (activeTab), so no extra permission is needed.
+ */
+async function onCommand(command, tab) {
+  if (command !== 'mark-moment' || !tab?.id) return;
+  const page = parseVideoUrl(tab.url);
+  if (!page || page.type !== 'watch') return;
+  try {
+    const [injected] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: collectVideoState });
+    const state = injected?.result;
+    const id = parseVideoUrl(state?.href)?.id ?? page.id;
+    const draft = (await videos.getDraft(id)) ?? { moments: [] };
+    if (!state || !state.hasVideo || state.isLive || state.adShowing || state.currentTime < 0) {
+      refuseMark(tab.id, draft.moments.length);
+      return;
+    }
+    const { moments } = addMoment(draft.moments, state.currentTime);
+    await videos.setDraft(id, { ...draft, title: state.title, channel: state.channel, duration: state.duration, moments });
+    showCount(tab.id, moments.length);
+  } catch {
+    refuseMark(tab.id, 0);
+  }
+}
+chrome.commands.onCommand.addListener(onCommand);
+
 // ---- messages from the popup -------------------------------------------------------------------
 
 /** Who the connection acts as, read through the MCP endpoint's `whoami` tool (scope profile:read). */
@@ -192,6 +240,33 @@ const handlers = {
       notebookId: message.notebookId || undefined,
       clientCaptureId: message.clientCaptureId,
     });
+  },
+  /**
+   * A YouTube video from the popup: the video id, what to call it and the moments marked. The address and the request are made
+   * here from those parts, so the popup cannot send anything else through this door. Goes through the same send as every note,
+   * so a lost connection keeps it for a retry and a repeat can never duplicate.
+   */
+  'notes:saveVideo': async (message) => {
+    const id = String(message.id || '');
+    if (!parseVideoUrl(watchUrl(id))) return { ok: false, error: 'invalid_url' };
+    const common = {
+      id,
+      title: String(message.title || '').slice(0, 300),
+      whySaved: String(message.whySaved || '').trim().slice(0, 300),
+      notebookId: message.notebookId || undefined,
+      clientCaptureId: message.clientCaptureId,
+    };
+    const note = message.short
+      ? buildShortNote(common)
+      : buildVideoNote({
+        ...common,
+        channel: String(message.channel || '').slice(0, 200),
+        duration: Number(message.duration) || 0,
+        moments: (Array.isArray(message.moments) ? message.moments : [])
+          .filter((m) => Number.isFinite(m?.s) && m.s >= 0)
+          .map((m) => ({ s: Math.floor(m.s), label: String(m.label || '').slice(0, 200) })),
+      });
+    return capture.send(note);
   },
   'auth:status': async () => {
     const status = await auth.getStatus();
